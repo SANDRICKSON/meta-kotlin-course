@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Little Lemon Compose</string>
+    <string name="chicago">Chicago</string>
+    <string name="order">Order</string>
+</resources>
