@@ -32,15 +32,18 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            ItemOrder()
+            var count by remember{
+                mutableStateOf(0)
+            }
+            ItemOrder(count, { count++ }, { count-- })
         }
     }
 }
 
 
 @Composable
-fun ItemOrder() {
-    var count by rememberSaveable() { mutableStateOf(0) }
+fun ItemOrder(count: Int, onIncrement: ()-> Unit, onDecrement: ()-> Unit) {
+
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(text = "Greek Salad", fontSize = 30.sp)
@@ -51,7 +54,7 @@ fun ItemOrder() {
             verticalAlignment = Alignment.CenterVertically
         ) {
 
-            IconButton(onClick = { if (count > 0) count-- }) {
+            IconButton(onClick = { onIncrement }) {
                 Icon(
                     imageVector = Icons.Default.Remove,
                     contentDescription = "Remove"
@@ -64,7 +67,7 @@ fun ItemOrder() {
                 fontWeight = FontWeight.Bold
             )
 
-            IconButton(onClick = { count++ }) {
+            IconButton(onClick = { onDecrement }) {
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = "Add"
