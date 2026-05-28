@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 
 class MainActivity : ComponentActivity() {
@@ -39,7 +40,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun ItemOrder() {
-    var count by remember { mutableStateOf(0) }
+    var count by rememberSaveable() { mutableStateOf(0) }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(text = "Greek Salad", fontSize = 30.sp)
