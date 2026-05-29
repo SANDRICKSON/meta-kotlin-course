@@ -4,27 +4,21 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.layout.Arrangement
-
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-
-import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-
-import androidx.compose.ui.text.font.FontWeight
-
-import androidx.compose.ui.unit.sp
-
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,47 +26,52 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            var count by remember{
-                mutableStateOf(0)
-            }
-            ItemOrder(count, { count++ }, { count-- })
+            HomeScreen()
         }
     }
 }
 
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ItemOrder(count: Int, onIncrement: ()-> Unit, onDecrement: ()-> Unit) {
+fun HomeScreen(modifier: Modifier = Modifier) {
 
-
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = "Greek Salad", fontSize = 30.sp)
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-
-            IconButton(onClick = { onIncrement }) {
-                Icon(
-                    imageVector = Icons.Default.Remove,
-                    contentDescription = "Remove"
-                )
-            }
-
-            Text(
-                text = "$count",
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold
-            )
-
-            IconButton(onClick = { onDecrement }) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Add"
-                )
+    ModalNavigationDrawer(
+        drawerContent = {
+            ModalDrawerSheet {
+                DrawerPanel()
             }
         }
+    ) {
+
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Text("Little Lemon")
+                    }
+                )
+            }
+        ) { paddingValues ->
+
+            LowerPanel(
+                modifier = Modifier.padding(paddingValues)
+            )
+        }
     }
+}
+
+@Composable
+fun LowerPanel(modifier: Modifier = Modifier) {
+    Text(
+        text = "Welcome to Little Lemon",
+        modifier = modifier.padding(16.dp)
+    )
+}
+
+
+
+@Preview(showBackground = true)
+@Composable
+fun PreviewHomeScreen() {
+    HomeScreen()
 }
