@@ -3,11 +3,10 @@ package com.example.littlelemoncompose
 interface Destinations {
     val route: String
 }
-object Home: Destinations{
+
+object Dashboard : Destinations {
     override val route: String = "Home"
-
 }
-
-object MenuList: Destinations{
-    override val route: String = "MenuList"
+object Details : Destinations{
+    override val route: String = "Dashboard"
 }
