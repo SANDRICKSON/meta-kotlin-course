@@ -1,12 +1,23 @@
 package com.example.littlelemoncompose
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.ui.graphics.vector.ImageVector
+
 interface Destinations {
     val route: String
+    val icon: ImageVector
+    val title: String
 }
 
-object Dashboard : Destinations {
+object Home : Destinations {
     override val route: String = "Home"
+    override val icon: ImageVector = Icons.Filled.Home
+    override val title: String = "Home"
 }
-object Details : Destinations{
-    override val route: String = "Dashboard"
+object Settings : Destinations{
+    override val route: String = "Settings"
+    override val icon: ImageVector = Icons.Filled.Settings
+    override val title: String = "Settings"
 }
